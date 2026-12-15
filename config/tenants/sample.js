@@ -504,7 +504,7 @@ export default {
   },
 
   analytics: {
-    ga4MeasurementId: '',
+    ga4MeasurementId: 'G-BTYWNN03MW',
   },
 
   pwa: {

@@ -30,26 +30,19 @@
   <link id="tenant-apple-icon" rel="apple-touch-icon" href="assets/tenants/sample/favicon.svg">
   <link id="tenant-manifest" rel="manifest" href="manifest.webmanifest">
 
-  <!--
-    Google Analytics 4 (GA4) — Optional Static Placeholder
-    By default, GA4 is injected dynamically at runtime when a tenant sets
-    `analytics.ga4MeasurementId` in /config/tenants/<slug>.js.
-    If you prefer a static head snippet for a single-tenant deployment, uncomment below
-    and replace G-XXXXXXXXXX with your GA4 Measurement ID:
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX" data-ga4-id="G-XXXXXXXXXX" data-ga4-configured="true"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX', {
-        send_page_view: false,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        transport_type: 'beacon'
-      });
-    </script>
-  -->
+  <!-- Google Analytics 4 (GA4) — Privacy-first K-12 configuration -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTYWNN03MW" data-ga4-id="G-BTYWNN03MW" data-ga4-configured="true"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BTYWNN03MW', {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      transport_type: 'beacon'
+    });
+  </script>
 
   <!-- Fonts: Plus Jakarta Sans (headings) & Inter (body), matching the reference typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
