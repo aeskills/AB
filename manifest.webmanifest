@@ -1,0 +1,19 @@
+{
+  "name": "Aditya Birla X Adobe Express for Education",
+  "short_name": "Aditya Birla X Express",
+  "description": "Empowering Aditya Birla academic community with next-gen digital creativity.",
+  "start_url": "./#/student",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#991010",
+  "background_color": "#FAF9F6",
+  "icons": [
+    {
+      "src": "assets/tenants/sample/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

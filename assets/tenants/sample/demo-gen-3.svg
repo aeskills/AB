@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B1416"/>
+      <stop offset="60%" stop-color="#740B0B"/>
+      <stop offset="100%" stop-color="#B70F1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#g3)"/>
+  <circle cx="200" cy="168" r="78" fill="#F5D34F" fill-opacity="0.16" stroke="#F5D34F" stroke-width="3" stroke-dasharray="10 8"/>
+  <circle cx="200" cy="168" r="46" fill="#F68529"/>
+  <circle cx="200" cy="168" r="22" fill="#F5D34F"/>
+  <ellipse cx="200" cy="168" rx="112" ry="34" stroke="#FAF9F6" stroke-width="3" transform="rotate(-24 200 168)"/>
+  <ellipse cx="200" cy="168" rx="112" ry="34" stroke="#F5D34F" stroke-width="3" transform="rotate(24 200 168)"/>
+  <rect x="0" y="330" width="400" height="70" fill="#231F20"/>
+  <text x="200" y="370" text-anchor="middle" fill="#FAF9F6" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800">Innovation &amp; Science Lab</text>
+</svg>

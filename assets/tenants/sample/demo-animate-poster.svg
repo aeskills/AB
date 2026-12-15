@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="anBg" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A1214"/>
+      <stop offset="60%" stop-color="#740B0B"/>
+      <stop offset="100%" stop-color="#991010"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" rx="14" fill="url(#anBg)"/>
+  <!-- Sunburst rings behind character -->
+  <circle cx="320" cy="175" r="138" fill="#F5D34F" fill-opacity="0.1"/>
+  <circle cx="320" cy="175" r="96" fill="#F68529" fill-opacity="0.14"/>
+  <!-- Sound wave bars left & right -->
+  <rect x="110" y="156" width="10" height="44" rx="5" fill="#F5D34F" fill-opacity="0.7"/>
+  <rect x="130" y="138" width="10" height="80" rx="5" fill="#F68529" fill-opacity="0.85"/>
+  <rect x="150" y="150" width="10" height="56" rx="5" fill="#F5D34F" fill-opacity="0.8"/>
+  <rect x="480" y="150" width="10" height="56" rx="5" fill="#F5D34F" fill-opacity="0.8"/>
+  <rect x="500" y="138" width="10" height="80" rx="5" fill="#F68529" fill-opacity="0.85"/>
+  <rect x="520" y="156" width="10" height="44" rx="5" fill="#F5D34F" fill-opacity="0.7"/>
+
+  <!-- Character Avatar -->
+  <circle cx="320" cy="144" r="56" fill="#F3C39B"/>
+  <path d="M266 134 C272 82, 368 82, 374 134 C354 114, 286 114, 266 134 Z" fill="#231F20"/>
+  <circle cx="300" cy="146" r="6" fill="#231F20"/>
+  <circle cx="340" cy="146" r="6" fill="#231F20"/>
+  <path d="M302 170 Q320 186 338 170" stroke="#991010" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- Maroon school sweater -->
+  <path d="M244 294 C244 236, 276 208, 320 208 C364 208, 396 236, 396 294 Z" fill="#B70F1B" stroke="#F5D34F" stroke-width="3"/>
+  <polygon points="300,208 320,236 340,208" fill="#FAF9F6"/>
+
+  <!-- Mock Player Controls Bar -->
+  <rect x="24" y="320" width="592" height="38" rx="10" fill="#231F20" fill-opacity="0.78"/>
+  <polygon points="44,331 44,347 58,339" fill="#F5D34F"/>
+  <text x="72" y="344" fill="#FAF9F6" font-family="Inter, sans-serif" font-size="12" font-weight="600">0:00 / 0:30</text>
+  <rect x="156" y="336" width="380" height="6" rx="3" fill="#FAF9F6" fill-opacity="0.25"/>
+  <rect x="156" y="336" width="128" height="6" rx="3" fill="#F68529"/>
+  <text x="556" y="344" fill="#F5D34F" font-family="Inter, sans-serif" font-size="11" font-weight="700">DEMO</text>
+</svg>

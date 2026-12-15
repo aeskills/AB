@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="55%" stop-color="#F8CFA0"/>
+      <stop offset="100%" stop-color="#F68529"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#g1)"/>
+  <circle cx="200" cy="140" r="88" fill="#F5D34F" fill-opacity="0.72"/>
+  <rect x="64" y="176" width="272" height="156" rx="12" fill="#FAF9F6" stroke="#991010" stroke-width="4"/>
+  <polygon points="50,180 200,104 350,180" fill="#991010"/>
+  <rect x="100" y="210" width="44" height="62" rx="6" fill="#F5D34F"/>
+  <rect x="178" y="210" width="44" height="122" rx="6" fill="#B70F1B"/>
+  <rect x="256" y="210" width="44" height="62" rx="6" fill="#F5D34F"/>
+  <rect x="0" y="330" width="400" height="70" fill="#740B0B"/>
+  <text x="200" y="370" text-anchor="middle" fill="#FAF9F6" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800">Golden Morning Campus</text>
+</svg>

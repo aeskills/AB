@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="55%" stop-color="#F4F1EA"/>
+      <stop offset="100%" stop-color="#FBEAD6"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#991010"/>
+      <stop offset="100%" stop-color="#B70F1B"/>
+    </linearGradient>
+    <linearGradient id="ctaGrad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F68529"/>
+      <stop offset="100%" stop-color="#D96B14"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#231F20" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Soft Warm Ivory & Sunburst Canvas -->
+  <rect width="800" height="450" rx="18" fill="url(#bgGrad)"/>
+  <circle cx="715" cy="70" r="140" fill="#F5D34F" fill-opacity="0.22"/>
+  <circle cx="95" cy="410" r="120" fill="#F68529" fill-opacity="0.12"/>
+  <rect x="0" y="0" width="800" height="6" fill="url(#accentGrad)"/>
+
+  <!-- Left Column: Guide Title & 3 Quick Steps -->
+  <rect x="44" y="42" width="150" height="28" rx="14" fill="#F5D34F"/>
+  <text x="119" y="61" text-anchor="middle" fill="#231F20" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="0.8">FOR EDUCATORS</text>
+
+  <text x="44" y="114" fill="#991010" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="34" font-weight="800">How to Sign Up</text>
+  <text x="44" y="152" fill="#231F20" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="30" font-weight="800">Adobe Express</text>
+  <text x="44" y="182" fill="#5C534E" font-family="Inter, sans-serif" font-size="14" font-weight="500">Quick onboarding guide for Aditya Birla educators</text>
+
+  <!-- Step 1 -->
+  <circle cx="56" cy="225" r="11" fill="#991010"/>
+  <text x="56" y="229" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800">1</text>
+  <text x="78" y="230" fill="#231F20" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Open the Aditya Birla Sign Up link</text>
+
+  <!-- Step 2 -->
+  <circle cx="56" cy="262" r="11" fill="#B70F1B"/>
+  <text x="56" y="266" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800">2</text>
+  <text x="78" y="267" fill="#231F20" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Verify your official educator email</text>
+
+  <!-- Step 3 -->
+  <circle cx="56" cy="299" r="11" fill="#F68529"/>
+  <text x="56" y="303" text-anchor="middle" fill="#231F20" font-family="Inter, sans-serif" font-size="11" font-weight="800">3</text>
+  <text x="78" y="304" fill="#231F20" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Sign in &amp; unlock classroom creativity!</text>
+
+  <!-- Bottom Pill Tag -->
+  <rect x="44" y="346" width="276" height="36" rx="18" fill="url(#accentGrad)"/>
+  <text x="182" y="369" text-anchor="middle" fill="#FAF9F6" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700">Aditya Birla  X  Adobe Express for Education</text>
+
+  <!-- Right Column: Stylized Educator Account Setup Mockup Card -->
+  <g filter="url(#cardShadow)" transform="translate(420, 74) rotate(2.5)">
+    <rect width="328" height="278" rx="16" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1.5"/>
+    <!-- Window Dots -->
+    <circle cx="22" cy="20" r="5" fill="#B70F1B"/>
+    <circle cx="38" cy="20" r="5" fill="#F68529"/>
+    <circle cx="54" cy="20" r="5" fill="#F5D34F"/>
+    <line x1="0" y1="36" x2="328" y2="36" stroke="#E5DFD5" stroke-width="1"/>
+
+    <!-- Card Header -->
+    <rect x="20" y="50" width="28" height="28" rx="7" fill="#991010"/>
+    <text x="34" y="69" text-anchor="middle" fill="#FAF9F6" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">A</text>
+    <text x="58" y="69" fill="#231F20" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">Educator Account Setup</text>
+
+    <!-- Input 1 -->
+    <text x="20" y="102" fill="#5C534E" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">EDUCATOR EMAIL</text>
+    <rect x="20" y="109" width="288" height="36" rx="8" fill="#FAF9F6" stroke="#E5DFD5" stroke-width="1.5"/>
+    <text x="32" y="132" fill="#231F20" font-family="Inter, sans-serif" font-size="12" font-weight="500">educator@adityabirla.edu</text>
+
+    <!-- Input 2 -->
+    <text x="20" y="166" fill="#5C534E" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">ACCOUNT TYPE</text>
+    <rect x="20" y="173" width="288" height="36" rx="8" fill="#F4F1EA" stroke="#F68529" stroke-width="1.5"/>
+    <text x="32" y="196" fill="#991010" font-family="Inter, sans-serif" font-size="12" font-weight="700">Company or School Account</text>
+
+    <!-- CTA Button -->
+    <rect x="20" y="224" width="288" height="38" rx="19" fill="url(#ctaGrad)"/>
+    <text x="164" y="248" text-anchor="middle" fill="#231F20" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">Sign Up &amp; Start Creating →</text>
+  </g>
+
+  <!-- Floating Step Badge -->
+  <circle cx="718" cy="356" r="34" fill="#991010" stroke="#F5D34F" stroke-width="3"/>
+  <text x="718" y="352" text-anchor="middle" fill="#F5D34F" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">QUICK</text>
+  <text x="718" y="368" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">GUIDE</text>
+</svg>

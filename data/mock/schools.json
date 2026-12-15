@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ABPS01",
+    "code": "ABPS01",
+    "name": "The Aditya Birla Public School, Renukoot",
+    "town": "Renukoot",
+    "district": "Sonbhadra",
+    "classes": [
+      {
+        "id": "ABPS01-6A",
+        "label": "Class 6 - A",
+        "grade": "6",
+        "section": "A",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS01-7B",
+        "label": "Class 7 - B",
+        "grade": "7",
+        "section": "B",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS01-8A",
+        "label": "Class 8 - A",
+        "grade": "8",
+        "section": "A",
+        "studentCount": 8
+      }
+    ]
+  },
+  {
+    "id": "ABPS02",
+    "code": "ABPS02",
+    "name": "The Aditya Birla Public School, Nagda",
+    "town": "Nagda",
+    "district": "Ujjain",
+    "classes": [
+      {
+        "id": "ABPS02-6B",
+        "label": "Class 6 - B",
+        "grade": "6",
+        "section": "B",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS02-8A",
+        "label": "Class 8 - A",
+        "grade": "8",
+        "section": "A",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS02-9A",
+        "label": "Class 9 - A",
+        "grade": "9",
+        "section": "A",
+        "studentCount": 8
+      }
+    ]
+  },
+  {
+    "id": "ABPS03",
+    "code": "ABPS03",
+    "name": "The Aditya Birla Public School, Veraval",
+    "town": "Veraval",
+    "district": "Gir Somnath",
+    "classes": [
+      {
+        "id": "ABPS03-7A",
+        "label": "Class 7 - A",
+        "grade": "7",
+        "section": "A",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS03-9B",
+        "label": "Class 9 - B",
+        "grade": "9",
+        "section": "B",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS03-10A",
+        "label": "Class 10 - A",
+        "grade": "10",
+        "section": "A",
+        "studentCount": 8
+      }
+    ]
+  },
+  {
+    "id": "ABPS04",
+    "code": "ABPS04",
+    "name": "The Aditya Birla Public School, Kesrol",
+    "town": "Kesrol",
+    "district": "Bharuch",
+    "classes": [
+      {
+        "id": "ABPS04-6A",
+        "label": "Class 6 - A",
+        "grade": "6",
+        "section": "A",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS04-8B",
+        "label": "Class 8 - B",
+        "grade": "8",
+        "section": "B",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS04-10A",
+        "label": "Class 10 - A",
+        "grade": "10",
+        "section": "A",
+        "studentCount": 8
+      }
+    ]
+  },
+  {
+    "id": "ABPS05",
+    "code": "ABPS05",
+    "name": "The Aditya Birla Public School, Jagdishpur",
+    "town": "Jagdishpur",
+    "district": "Amethi",
+    "classes": [
+      {
+        "id": "ABPS05-7A",
+        "label": "Class 7 - A",
+        "grade": "7",
+        "section": "A",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS05-8A",
+        "label": "Class 8 - A",
+        "grade": "8",
+        "section": "A",
+        "studentCount": 8
+      },
+      {
+        "id": "ABPS05-9A",
+        "label": "Class 9 - A",
+        "grade": "9",
+        "section": "A",
+        "studentCount": 8
+      }
+    ]
+  }
+]

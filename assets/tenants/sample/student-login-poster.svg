@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="slBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="55%" stop-color="#F4F1EA"/>
+      <stop offset="100%" stop-color="#FBEAD6"/>
+    </linearGradient>
+    <linearGradient id="slBar" x1="0" y1="0" x2="260" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#991010"/>
+      <stop offset="100%" stop-color="#B70F1B"/>
+    </linearGradient>
+    <linearGradient id="slCta" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F68529"/>
+      <stop offset="100%" stop-color="#D96B14"/>
+    </linearGradient>
+    <filter id="slShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#231F20" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" rx="18" fill="url(#slBg)"/>
+  <circle cx="720" cy="72" r="145" fill="#F5D34F" fill-opacity="0.24"/>
+  <circle cx="90" cy="405" r="120" fill="#F68529" fill-opacity="0.12"/>
+  <rect x="0" y="0" width="800" height="6" fill="url(#slBar)"/>
+
+  <rect x="44" y="42" width="142" height="28" rx="14" fill="#F5D34F"/>
+  <text x="115" y="61" text-anchor="middle" fill="#231F20" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="0.8">FOR STUDENTS</text>
+
+  <text x="44" y="114" fill="#991010" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="35" font-weight="800">How to Login</text>
+  <text x="44" y="152" fill="#231F20" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="30" font-weight="800">Adobe Express</text>
+  <text x="44" y="182" fill="#5C534E" font-family="Inter, sans-serif" font-size="14" font-weight="500">Fast sign-in guide for students</text>
+
+  <circle cx="56" cy="224" r="11" fill="#991010"/>
+  <text x="56" y="228" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800">1</text>
+  <text x="78" y="229" fill="#231F20" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Get your Student ID &amp; Password</text>
+
+  <circle cx="56" cy="261" r="11" fill="#B70F1B"/>
+  <text x="56" y="265" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800">2</text>
+  <text x="78" y="266" fill="#231F20" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Open Adobe Express &amp; tap Sign In</text>
+
+  <circle cx="56" cy="298" r="11" fill="#F68529"/>
+  <text x="56" y="302" text-anchor="middle" fill="#231F20" font-family="Inter, sans-serif" font-size="11" font-weight="800">3</text>
+  <text x="78" y="303" fill="#231F20" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Choose School Account &amp; create!</text>
+
+  <rect x="44" y="346" width="276" height="36" rx="18" fill="url(#slBar)"/>
+  <text x="182" y="369" text-anchor="middle" fill="#FAF9F6" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700">Aditya Birla  X  Adobe Express for Education</text>
+
+  <g filter="url(#slShadow)" transform="translate(420, 74) rotate(2.5)">
+    <rect width="328" height="278" rx="16" fill="#FFFFFF" stroke="#E5DFD5" stroke-width="1.5"/>
+    <circle cx="22" cy="20" r="5" fill="#B70F1B"/>
+    <circle cx="38" cy="20" r="5" fill="#F68529"/>
+    <circle cx="54" cy="20" r="5" fill="#F5D34F"/>
+    <line x1="0" y1="36" x2="328" y2="36" stroke="#E5DFD5" stroke-width="1"/>
+
+    <rect x="20" y="50" width="28" height="28" rx="7" fill="#991010"/>
+    <text x="34" y="69" text-anchor="middle" fill="#FAF9F6" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">A</text>
+    <text x="58" y="69" fill="#231F20" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">Sign in to Adobe Express</text>
+
+    <text x="20" y="102" fill="#5C534E" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">STUDENT EMAIL ID</text>
+    <rect x="20" y="109" width="288" height="36" rx="8" fill="#FAF9F6" stroke="#E5DFD5" stroke-width="1.5"/>
+    <text x="32" y="132" fill="#231F20" font-family="Inter, sans-serif" font-size="12" font-weight="500">student@adityabirla.edu</text>
+
+    <text x="20" y="166" fill="#5C534E" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">PASSWORD</text>
+    <rect x="20" y="173" width="288" height="36" rx="8" fill="#FAF9F6" stroke="#E5DFD5" stroke-width="1.5"/>
+    <text x="32" y="196" fill="#5C534E" font-family="Inter, sans-serif" font-size="13" font-weight="700">••••••••••••</text>
+
+    <rect x="20" y="224" width="288" height="38" rx="19" fill="url(#slCta)"/>
+    <text x="164" y="248" text-anchor="middle" fill="#231F20" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">Continue to Adobe Express →</text>
+  </g>
+
+  <circle cx="718" cy="356" r="34" fill="#991010" stroke="#F5D34F" stroke-width="3"/>
+  <text x="718" y="352" text-anchor="middle" fill="#F5D34F" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">UNDER</text>
+  <text x="718" y="368" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">2 MIN</text>
+</svg>
