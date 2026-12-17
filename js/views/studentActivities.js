@@ -13,8 +13,9 @@ import {
   downloadCertificateDataUrl,
   printCertificateDataUrl,
 } from '../services/certificateGenerator.js';
+import { submitActivityResponse } from '../services/activitySubmissionService.js';
 
-const STORAGE_KEY_PREFIX = 'ab_dcais_progress_v1_';
+const STORAGE_KEY_PREFIX = 'ab_participation_progress_v1_';
 
 function loadSavedState(storageKey) {
   try {
@@ -80,23 +81,23 @@ function renderDemoColumn(activity) {
     } else {
       mediaEl = h('button', {
         type: 'button',
-        class: 'demo-single-btn is-video-demo',
-        'aria-label': `Preview ${activity.title} demo`,
-        onClick: () => openVideoModal({
-          url: demo.videoUrl || '',
-          title: `${activity.title} — Demo`,
-          modalTitle: `${activity.title} — Demo`,
-          placeholderText: 'Demo video preview coming soon',
-          placeholderSub: 'Try recording your own 30-second animated character on Adobe Express using one of the scripts on the left.',
-        }),
+        class: 'demo-single-btn',
+        'aria-label': `Enlarge ${demo.alt || activity.title} demo thumbnail`,
+        onClick: () => openImageLightbox(
+          demo.poster || 'assets/shared/placeholder-thumb.svg',
+          `${activity.title} — Demo Guide`,
+          demo.promptText || '',
+        ),
       },
       h('img', {
         src: demo.poster || 'assets/shared/placeholder-thumb.svg',
-        alt: demo.alt || `${activity.title} demo video`,
+        alt: demo.alt || `${activity.title} demo thumbnail`,
         loading: 'lazy',
         decoding: 'async',
       }),
-      h('span', { class: 'demo-play-overlay', 'aria-hidden': 'true' }, icon('play', { size: 24 })));
+      h('span', { class: 'demo-enlarge-pill', 'aria-hidden': 'true' },
+        icon('zoom-in', { size: 13 }),
+        'Click to enlarge'));
     }
   } else {
     mediaEl = h('button', {
@@ -155,7 +156,7 @@ function renderActivityProgram({ config, standalone }) {
         const after = prog.title.slice(idx + prog.titleAccent.length);
         return [before, h('span', { class: 'activities-title-accent' }, prog.titleAccent), after];
       })()
-    : [prog.title || 'Earn Your DCAIS Certificate'];
+    : [prog.title || 'Earn Your Participation Certificate'];
 
   const header = standalone
     ? h('section', { class: 'page-header activities-header' },
@@ -186,7 +187,7 @@ function renderActivityProgram({ config, standalone }) {
     : ['Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
 
   const nameInput = h('input', {
-    id: 'dcais-student-name',
+    id: 'activity-student-name',
     type: 'text',
     class: 'form-input',
     placeholder: detailsCfg.namePlaceholder || 'Enter your full name (for certificate)',
@@ -196,7 +197,7 @@ function renderActivityProgram({ config, standalone }) {
   });
 
   const schoolInput = h('input', {
-    id: 'dcais-school-name',
+    id: 'activity-school-name',
     type: 'text',
     class: 'form-input',
     placeholder: detailsCfg.schoolPlaceholder || 'e.g. The Aditya Birla Public School',
@@ -206,7 +207,7 @@ function renderActivityProgram({ config, standalone }) {
   });
 
   const gradeSelect = h('select', {
-    id: 'dcais-grade',
+    id: 'activity-grade',
     class: 'form-select',
     required: true,
   },
@@ -214,7 +215,7 @@ function renderActivityProgram({ config, standalone }) {
   ...grades.map((g) => h('option', { value: g, selected: state.grade === g ? true : null }, g)));
 
   const sectionInput = h('input', {
-    id: 'dcais-section',
+    id: 'activity-section',
     type: 'text',
     class: 'form-input',
     placeholder: detailsCfg.sectionPlaceholder || 'e.g. A, B, C (optional)',
@@ -223,7 +224,7 @@ function renderActivityProgram({ config, standalone }) {
   });
 
   const consentCheck = h('input', {
-    id: 'dcais-consent',
+    id: 'activity-consent',
     type: 'checkbox',
     class: 'form-checkbox',
     checked: state.consent ? true : null,
@@ -246,41 +247,41 @@ function renderActivityProgram({ config, standalone }) {
 
   const detailsCard = h('section', {
     class: 'activity-details-card',
-    id: 'dcais-student-details',
-    'aria-labelledby': 'dcais-details-heading',
+    id: 'student-activity-details',
+    'aria-labelledby': 'activity-details-heading',
   },
   h('div', { class: 'details-card-head' },
     h('span', { class: 'details-star-icon', 'aria-hidden': 'true' }, icon('star', { size: 18 })),
     h('div', null,
-      h('h3', { id: 'dcais-details-heading', class: 'details-card-title' },
+      h('h3', { id: 'activity-details-heading', class: 'details-card-title' },
         ...withX(detailsCfg.heading || `${config.brand?.appName || 'Adobe Express for Education'} — Student Details`)),
       h('p', { class: 'details-card-sub' },
-        detailsCfg.subtext || 'Enter your details carefully — your name and school will be printed on your completion certificate.'))),
+        detailsCfg.subtext || 'Enter your details carefully — your name and school will be printed on your participation certificate.'))),
   h('div', { class: 'details-form-grid' },
     h('div', { class: 'form-field' },
-      h('label', { class: 'form-label', for: 'dcais-student-name' },
+      h('label', { class: 'form-label', for: 'activity-student-name' },
         detailsCfg.nameLabel || 'Name of the Student', h('span', { class: 'req-star' }, ' *')),
       h('div', { class: 'form-input-wrap' },
         icon('user', { size: 16, cls: 'form-input-icon' }),
         nameInput)),
     h('div', { class: 'form-field' },
-      h('label', { class: 'form-label', for: 'dcais-school-name' },
+      h('label', { class: 'form-label', for: 'activity-school-name' },
         detailsCfg.schoolLabel || 'Name of the School', h('span', { class: 'req-star' }, ' *')),
       h('div', { class: 'form-input-wrap' },
         icon('school', { size: 16, cls: 'form-input-icon' }),
         schoolInput)),
     h('div', { class: 'form-field' },
-      h('label', { class: 'form-label', for: 'dcais-grade' },
-        detailsCfg.gradeLabel || 'Grade / Class', h('span', { class: 'req-star' }, ' *')),
+      h('label', { class: 'form-label', for: 'activity-grade' },
+        detailsCfg.gradeLabel || 'Class', h('span', { class: 'req-star' }, ' *')),
       gradeSelect),
     h('div', { class: 'form-field' },
-      h('label', { class: 'form-label', for: 'dcais-section' },
-        detailsCfg.sectionLabel || 'Section'),
+      h('label', { class: 'form-label', for: 'activity-section' },
+        detailsCfg.sectionLabel || 'Section (optional)'),
       sectionInput)),
-  h('label', { class: 'consent-row', for: 'dcais-consent' },
+  h('label', { class: 'consent-row', for: 'activity-consent' },
     consentCheck,
     h('span', null,
-      detailsCfg.consentLabel || 'I agree that my name will be used for my completion certificate.',
+      detailsCfg.consentLabel || 'I agree that my name will be used for my participation certificate.',
       h('span', { class: 'req-star' }, ' *'))),
   detailsError);
 
@@ -359,7 +360,7 @@ function renderActivityProgram({ config, standalone }) {
         submitBtn.replaceChildren(icon('check', { size: 16 }), h('span', null, 'Submit'));
         feedbackEl.replaceChildren(
           h('span', { class: 'link-hint-text' },
-            'Accepted links: new.express.adobe.com, express.adobe.com, or go.adobe.com'));
+            'Accepted links: https://go.adobe.com/, https://new.express.adobe.com/, or https://express.adobe.com/'));
       }
     }
 
@@ -429,7 +430,7 @@ function renderActivityProgram({ config, standalone }) {
               }, icon('copy', { size: 13 }), h('span', null, 'Copy'));
 
               copyBtn.addEventListener('click', async () => {
-                const textToCopy = p.copyText || `${p.title}: ${p.text}`;
+                const textToCopy = p.copyText || p.text || `${p.title}: ${p.text}`;
                 const ok = await copyText(textToCopy);
                 if (ok) toast('Copied!');
                 else toast('Could not copy', { type: 'error' });
@@ -508,7 +509,7 @@ function renderActivityProgram({ config, standalone }) {
 
   /* ---------- 4. Get Certificate Click Handler ---------- */
   getCertBtn.addEventListener('click', async () => {
-    // 1. Validate Student Details
+    // 1. Validate mandatory Student Details (Section is optional)
     clearDetailsError();
     const missingDetails = [];
     if (!state.studentName.trim()) {
@@ -521,7 +522,7 @@ function renderActivityProgram({ config, standalone }) {
     }
     if (!state.grade) {
       gradeSelect.setAttribute('aria-invalid', 'true');
-      missingDetails.push('Grade / Class');
+      missingDetails.push('Class');
     }
     if (!state.consent) {
       missingDetails.push('certificate consent checkbox');
@@ -536,60 +537,75 @@ function renderActivityProgram({ config, standalone }) {
       return;
     }
 
-    // 2. Auto-validate any typed draft links & verify all 3 activities are submitted
+    // 2. Strictly validate ALL 3 activity links against allowed Adobe Express prefixes
     let firstInvalidCtrl = null;
     for (const act of activities) {
       const ctrl = activityControllers.get(act.id);
-      if (!state.submitted[act.id]) {
-        const res = ctrl.validateAndSubmit({ silentToast: true });
-        if (!res.valid && !firstInvalidCtrl) {
-          firstInvalidCtrl = ctrl;
-        }
+      const res = ctrl.validateAndSubmit({ silentToast: true });
+      if (!res.valid && !firstInvalidCtrl) {
+        firstInvalidCtrl = ctrl;
       }
     }
 
     if (firstInvalidCtrl) {
       firstInvalidCtrl.input.scrollIntoView({ behavior: 'smooth', block: 'center' });
       firstInvalidCtrl.input.focus({ preventScroll: true });
-      toast('Please submit valid Adobe Express links for all 3 activities.', { type: 'error' });
+      toast('All 3 activity links must start with https://go.adobe.com/, https://new.express.adobe.com/, or https://express.adobe.com/.', { type: 'error' });
       return;
     }
 
-    // 3. Generate Completion Certificate & open preview/download modal
+    // 3. Generate Participation Certificate & save validated submission to Google Sheet
     getCertBtn.disabled = true;
     const prevBtnHtml = getCertBtn.innerHTML;
     getCertBtn.replaceChildren(icon('loader', { size: 17, cls: 'is-spinning' }), h('span', null, 'Generating…'));
 
     try {
       const certCfg = prog.certificate || {};
+      const cleanStudentName = state.studentName.trim();
+      const cleanSchoolName = state.schoolName.trim();
+      const cleanSection = state.section.trim();
+
       const cert = await generateCompletionCertificate({
-        studentName: state.studentName.trim(),
-        schoolName: state.schoolName.trim(),
+        studentName: cleanStudentName,
+        schoolName: cleanSchoolName,
         grade: state.grade,
-        section: state.section.trim(),
+        section: cleanSection,
         brandTitle: certCfg.brandTitle || config.brand?.appName || 'Aditya Birla X Adobe Express for Education',
-        programSubtitle: certCfg.programSubtitle || 'DCAIS — Digital Creativity & AI Skills Programme',
-        certificateTitle: certCfg.title || 'Certificate of Completion',
+        programSubtitle: certCfg.programSubtitle || 'Student Activities — Digital Creativity with Adobe Express',
+        certificateTitle: certCfg.title || 'Certificate of Participation',
         completionStatement: certCfg.statement,
+      });
+
+      // Save validated form response + 3 links to Google Sheet (non-blocking if offline)
+      await submitActivityResponse(prog.submissionEndpoint, {
+        studentName: cleanStudentName,
+        schoolName: cleanSchoolName,
+        grade: state.grade,
+        section: cleanSection,
+        activity1Link: state.submitted[activities[0]?.id] || '',
+        activity2Link: state.submitted[activities[1]?.id] || '',
+        activity3Link: state.submitted[activities[2]?.id] || '',
+        consent: state.consent,
+        certificateId: cert.certificateId,
       });
 
       trackEvent('certificate_generated', { section: 'student', grade: state.grade });
 
       openModal({
-        title: certCfg.modalTitle || 'Your Completion Certificate is Ready!',
-        badge: '🏆 DCAIS Certificate',
+        title: certCfg.modalTitle || 'Your Participation Certificate',
+        badge: '🏆 Participation Certificate',
         size: 'lg',
         className: 'modal-certificate',
         content: (modalApi) => h('div', { class: 'cert-modal-body' },
           h('div', { class: 'cert-preview-frame' },
             h('img', {
               src: cert.dataUrl,
-              alt: `Completion Certificate for ${state.studentName.trim()}`,
+              alt: `Participation Certificate for ${cleanStudentName}`,
               class: 'cert-preview-img',
             })),
           h('p', { class: 'cert-meta-note' },
-            `Issued to `, h('strong', null, state.studentName.trim()),
-            ` (${state.schoolName.trim()} • ${state.grade}${state.section.trim() ? ` - ${state.section.trim()}` : ''}) • ID: `,
+            `Issued to `, h('strong', null, cleanStudentName),
+            ` (${cleanSchoolName} • ${state.grade}${cleanSection ? ` - ${cleanSection}` : ''}) • ID: `,
             h('code', null, cert.certificateId)),
           h('div', { class: 'modal-actions-row' },
             h('button', {
@@ -598,7 +614,7 @@ function renderActivityProgram({ config, standalone }) {
               onClick: () => {
                 downloadCertificateDataUrl(cert.dataUrl, cert.filename);
                 trackEvent('certificate_download', { section: 'student' });
-                toast('Certificate downloaded!');
+                toast('Participation certificate downloaded!');
               },
             }, icon('download', { size: 17 }), 'Download Certificate (PNG)'),
             h('button', {

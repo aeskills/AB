@@ -5,12 +5,16 @@
  */
 
 const ADOBE_EXPRESS_WEB_URL = 'https://new.express.adobe.com/';
+const ADOBE_EXPRESS_COMIC_URL = 'https://express.adobe.com/comic-strip?source=bts-task-row';
+const ADOBE_EXPRESS_ANIMATE_URL = 'https://express.adobe.com/home/tools/animate-from-audio?playlist=playlist%2Fexpress%2Fguided-activities&colorScheme=light';
 // Replace with the official Aditya Birla Educator CGen Sign Up link when ready.
 const ADITYA_BIRLA_CGEN_SIGNUP_URL = '';
 // Replace with the official Aditya Birla Educator Sign Up Document link when ready.
 const ADITYA_BIRLA_SIGNUP_DOC_URL = '';
 const ADITYA_BIRLA_CPD_PORTAL_URL = 'https://aeskills.github.io/CPD/';
 const ADITYA_BIRLA_AIM_PORTAL_URL = 'https://aeskills.github.io/AIM/';
+// Paste your deployed Google Apps Script Web App (/exec) URL from apps-script/student-activities-sheet.gs here:
+const ADITYA_BIRLA_SUBMISSION_SHEET_URL = 'https://script.google.com/macros/s/AKfycbydUI5SHyjc64vbAQ6T2UZ8gx6drmIBG7zgefQ3UaY43w9J4iFqCqCTSU30EkoogNalaA/exec';
 
 export default {
   brand: {
@@ -136,29 +140,30 @@ export default {
     },
     activities: {
       badge: '🎓 Student Activities',
-      title: 'Earn Your DCAIS Certificate',
-      description: 'Complete all three Adobe Express activities, add each creation link, and download your completion certificate.',
+      title: 'Earn Your Participation Certificate',
+      description: 'Complete all three Adobe Express activities, add each creation link, and download your participation certificate.',
       emptyMessage: 'Student activity portals will appear here soon.',
     },
     activityProgram: {
       enabled: true,
+      submissionEndpoint: ADITYA_BIRLA_SUBMISSION_SHEET_URL,
       badge: '🎓 Student Activities',
-      title: 'Earn Your DCAIS Certificate',
-      titleAccent: 'DCAIS Certificate',
-      description: 'Hello, young creators of Aditya Birla! Every campus, classroom, and community is full of inspiring stories. Complete all three Adobe Express activities, add each creation link in its activity box, and submit to download your certificate.',
-      statusPill: 'Complete all 3 activities to earn your official completion certificate',
+      title: 'Earn Your Participation Certificate',
+      titleAccent: 'Participation Certificate',
+      description: 'Hello, Aditya Birla students and teachers! Every classroom is full of stories, ideas and imagination. Now it’s your turn to bring them to life using Adobe Express. Complete all three activities below, add each creation link, and download your participation certificate.',
+      statusPill: 'Complete all 3 activities to earn your official participation certificate',
       detailsForm: {
         heading: 'Aditya Birla X Adobe Express for Education — Student Details',
-        subtext: 'Enter your details carefully — your name and school will be printed on your completion certificate.',
+        subtext: 'Please enter your details carefully — your name and school will appear on your participation certificate.',
         nameLabel: 'Name of the Student',
         namePlaceholder: 'Enter your full name (for certificate)',
-        schoolLabel: 'Name of the School',
+        schoolLabel: 'Name of the School (Aditya Birla campus)',
         schoolPlaceholder: 'e.g. The Aditya Birla Public School, Renukoot',
-        gradeLabel: 'Grade / Class',
-        gradePlaceholder: 'Select Grade / Class...',
-        sectionLabel: 'Section',
+        gradeLabel: 'Class',
+        gradePlaceholder: 'Select Class...',
+        sectionLabel: 'Section (optional)',
         sectionPlaceholder: 'e.g. A, B, C (optional)',
-        consentLabel: 'I agree that my name will be used for my completion certificate.',
+        consentLabel: 'I agree that my name will be used for my participation certificate.',
         grades: ['Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'],
       },
       activities: [
@@ -166,37 +171,53 @@ export default {
           id: 'comic-strip',
           title: 'Activity 1: Make a Comic Strip',
           skills: ['Creative thinking', 'Storytelling', 'Visual communication', 'Digital design'],
-          description: 'Imagine you are a comic book author! Think of a short story inspired by your school life, science club, or community and create your own characters. Type your story into the Adobe Express Comic Strip maker, add fun dialogues, and bring it to life.',
-          promptsHeading: 'Story Ideas (pick one or write your own):',
+          description: 'Imagine you are a comic book author! Think of a short story, create your own characters, and type your story into the Adobe Express Comic Strip maker. Add fun dialogues and bright pictures to bring it to life.',
+          promptsHeading: 'Story ideas (pick one or write your own):',
           prompts: [
             {
-              title: 'The Solar Garden Club',
-              text: 'Two students notice a sunny corner near the science lab and build a mini solar-powered watering sensor to turn it into a blooming butterfly garden.',
+              title: 'The water saver',
+              text: 'A student at Aditya Birla notices a tap left running in the school washroom every day. She puts up reminder posters, and soon the whole school starts saving water.',
             },
             {
-              title: 'The Library Mystery',
-              text: 'During a rainy afternoon in the school library, a curious student discovers an old bookmark with a riddle that leads classmates on a joyful treasure hunt of classic books.',
+              title: 'Clean classroom challenge',
+              text: 'An Aditya Birla class is always messy after lunch. The students make a game out of cleaning up, and their classroom wins the cleanest class award.',
             },
             {
-              title: 'Zero-Waste Sports Day',
-              text: 'Ahead of annual sports day, a group of friends designs creative reusable water-station signs and turns the whole school into an eco-friendly celebration.',
+              title: 'The new student',
+              text: 'A new student joins the class and feels shy and alone. One kind classmate invites him to play, and soon he has a group of friends.',
             },
             {
-              title: 'The Helpful Robotics Bot',
-              text: 'A student builds a tiny classroom helper robot that mixes up chalk and crayons until the whole class collaborates to program it properly.',
+              title: 'The science fair surprise',
+              text: "A team's volcano model stops working on the day of the school science fair. They work together, fix it just in time, and learn what went wrong.",
+            },
+            {
+              title: 'Plant a tree day',
+              text: 'A group of friends plant a small tree in the school garden. They take turns watering it, and years later it gives shade to new students.',
+            },
+            {
+              title: 'Road safety hero',
+              text: 'A girl teaches her little brother how to cross the road safely: stop, look both ways, and use the zebra crossing.',
+            },
+            {
+              title: 'The lost library book',
+              text: 'A boy loses a library book and is scared to tell the teacher. He finally tells the truth, and the class helps him find it.',
+            },
+            {
+              title: "A raindrop's journey (for teachers)",
+              text: 'Explain the water cycle as a comic. A raindrop called Drip falls from a cloud, flows into a river, warms up in the sun, and rises back into the sky.',
             },
           ],
           ctaLabel: 'Make Your Comic Strip on Adobe Express',
-          ctaUrl: ADOBE_EXPRESS_WEB_URL,
+          ctaUrl: ADOBE_EXPRESS_COMIC_URL,
           tutorialLabel: 'Watch Video Tutorial',
-          tutorialVideoUrl: '',
+          tutorialVideoUrl: 'https://youtu.be/yo18LrVT1jk',
           demo: {
             type: 'image',
-            badge: 'Demo Creation',
-            image: 'assets/tenants/sample/demo-comic-strip.svg',
-            alt: 'The Solar Garden Club — 4-panel student comic strip demo',
-            promptLabel: 'Prompt used for this demo: ',
-            promptText: 'The Solar Garden Club: Two students build a solar-powered watering system near their science lab and transform a quiet corner of campus into a vibrant marigold and butterfly garden.',
+            badge: 'Demo: Comic Strip',
+            image: 'assets/tenants/sample/demo-comic-strip.jpg',
+            alt: 'One Choice Makes a Difference — 5-panel student comic strip demo created on Adobe Express',
+            promptLabel: 'Demo showcase: ',
+            promptText: '“One Choice Makes a Difference” — two students choose to recycle a juice box in the school courtyard and inspire their whole school to keep the campus clean.',
           },
           linkLabel: 'Paste Your Activity 1: Comic Strip Adobe Express Link',
           linkPlaceholder: 'https://new.express.adobe.com/...',
@@ -205,39 +226,55 @@ export default {
           id: 'generate-image',
           title: 'Activity 2: Generate an Image',
           skills: ['Imagination', 'Prompt writing', 'Observation', 'Visual design'],
-          description: 'Think of a place, dream classroom, festival, or moment at your campus that inspires you. Open Adobe Express and select Generate Image. Describe your picture vividly in words — what is in it, the lighting, and the art style — and refine until you love it.',
-          promptsHeading: 'Prompt Ideas (pick one or write your own):',
+          description: 'Think of a place, an idea or a moment you would love to see as a picture. Go to the Adobe Express homepage and click Generate image. Describe your picture in words: who or what is in it, where it is, and what style you want. Not happy with the result? Add more details and try again!',
+          promptsHeading: 'Prompt ideas (pick one or write your own):',
           prompts: [
             {
-              title: 'Golden Morning Campus',
-              text: 'A sunlit school courtyard during golden morning sunrise with students walking with sketchbooks, warm terracotta buildings, flowering trees, watercolour illustration style.',
+              title: 'My dream Aditya Birla school',
+              text: 'A colourful school building with a rooftop garden, a big library with bean bags, and children playing in a sunny playground, cartoon style.',
             },
             {
-              title: 'Future Innovation Lab',
-              text: 'A bright student robotics and creative AI classroom filled with glowing holographic solar systems, green indoor plants, warm sunlit windows, 3D storybook art style.',
+              title: 'Classroom of the future',
+              text: 'A bright classroom in the year 2050, with floating screens, friendly robot helpers and students working together, 3D cartoon style.',
             },
             {
-              title: 'Festival of Lanterns',
-              text: 'Students decorating their school amphitheatre with glowing golden paper lanterns and colourful rangoli patterns at dusk, warm painterly style.',
+              title: 'Solar system',
+              text: 'The eight planets of the solar system lined up around a glowing sun, with stars and a small rocket flying past, bright and fun.',
             },
             {
-              title: 'Eco-Friendly Treehouse Library',
-              text: 'A cozy open-air reading corner surrounded by banyan trees, wooden bookshelves, butterflies, and soft morning sunlight, detailed digital painting style.',
+              title: 'Rainy day',
+              text: 'Children in colourful raincoats jumping in puddles on a rainy street, paper boats floating in the water, watercolour style.',
+            },
+            {
+              title: 'Forest friends',
+              text: 'A deer, a rabbit, an owl and a squirrel having a picnic in a green forest clearing, soft and cute storybook style.',
+            },
+            {
+              title: 'Busy market',
+              text: 'A busy outdoor market with fruit and vegetable stalls, people shopping, and bright umbrellas over the shops, warm morning light.',
+            },
+            {
+              title: 'Under the sea',
+              text: 'A coral reef full of colourful fish, a sea turtle and an octopus, with sunlight shining through the blue water, realistic.',
+            },
+            {
+              title: 'Festival celebration',
+              text: 'Families celebrating a festival together at night, with lights, music, colourful clothes and fireworks in the sky, joyful and festive.',
             },
           ],
           ctaLabel: 'Generate Your Image on Adobe Express',
           ctaUrl: ADOBE_EXPRESS_WEB_URL,
           demo: {
             type: 'collage',
-            badge: '4-Image Demo Collage',
+            badge: 'Demo: Generated Images',
             images: [
-              { src: 'assets/tenants/sample/demo-gen-1.svg', alt: 'Golden Morning Campus generated demo' },
-              { src: 'assets/tenants/sample/demo-gen-2.svg', alt: 'Creative School Library generated demo' },
-              { src: 'assets/tenants/sample/demo-gen-3.svg', alt: 'Innovation & Science Lab generated demo' },
-              { src: 'assets/tenants/sample/demo-gen-4.svg', alt: 'Green Eco-Courtyard generated demo' },
+              { src: 'assets/tenants/sample/demo-gen-1.jpg', alt: 'AI-generated sunrise fishermen silhouette with boat and fishing nets' },
+              { src: 'assets/tenants/sample/demo-gen-2.jpg', alt: 'AI-generated dawn coastal shoreline with fishermen and wooden boat' },
+              { src: 'assets/tenants/sample/demo-gen-3.jpg', alt: 'AI-generated morning beach scene with fishermen carrying woven basket' },
+              { src: 'assets/tenants/sample/demo-gen-4.jpg', alt: 'AI-generated golden sunrise coast with boat and seabirds in flight' },
             ],
-            promptLabel: 'Prompt used for this demo: ',
-            promptText: 'Golden Morning Campus: A sunlit school courtyard with warm architectural arches, creative library bookshelves, a glowing science lab, and a green eco-courtyard in warm storybook illustration style.',
+            promptLabel: 'Demo showcase: ',
+            promptText: 'Four realistic sunrise coastal scenes generated in Adobe Express — copy any of the 8 prompt ideas on the left or describe your own scene, setting, and art style!',
           },
           linkLabel: 'Paste Your Activity 2: Generated Image Adobe Express Link',
           linkPlaceholder: 'https://new.express.adobe.com/...',
@@ -246,36 +283,52 @@ export default {
           id: 'animate-character',
           title: 'Activity 3: Animate a Character',
           skills: ['Public speaking', 'Scriptwriting', 'Confidence', 'Digital storytelling'],
-          description: 'Pick an animated character on Adobe Express and bring it to life with your own voice! Write a short 20–30 second script about your school, a favourite science fact, or a kindness message, record clearly, and export your animated clip.',
-          promptsHeading: 'Script Ideas (pick one or write your own):',
+          description: 'Pick a cartoon character and give it your voice! Write a short script, record it in your own voice, and watch your character speak. Keep it under 30 seconds, and speak slowly and clearly.',
+          promptsHeading: 'Script ideas (pick one or write your own):',
           prompts: [
             {
-              title: 'Welcome to My School',
-              text: '“Hello friends! My name is Aarav, and I love creating posters and stories with Adobe Express at my school. Today I want to share how teamwork makes every project brighter!”',
+              title: 'Save water',
+              text: 'Hello friends! I am Riya. Did you know that a running tap wastes many litres of water every minute? Always close the tap while brushing your teeth, and fix leaking taps at home. Every drop counts!',
             },
             {
-              title: 'One Habit for a Greener Planet',
-              text: '“Namaste! Did you know turning off unused classroom lights and carrying a reusable bottle saves huge energy every week? Let us all be Green Campus Champions together!”',
+              title: 'Plant a tree',
+              text: "Hi! I am Arjun. Last month I planted a small tree outside my house. Trees give us clean air, shade and a home for birds. This year, let's all plant one tree each!",
             },
             {
-              title: 'My Favourite Book Review',
-              text: '“Hi everyone! This week I read an amazing adventure story from our school library. It taught me that curiosity and courage can solve even the toughest puzzle!”',
+              title: 'Healthy eating',
+              text: 'Hello everyone! I am Meera. I used to eat chips every day, but now I eat fruits and vegetables too. They give me energy to play and study. Try adding one fruit to your lunchbox today!',
             },
             {
-              title: 'Why I Love Science',
-              text: '“Hello young explorers! Ever wondered how rainbows appear after rain? Sunlight splits through tiny water droplets into seven vibrant colours — science is magic we can understand!”',
+              title: 'Road safety',
+              text: 'Hi! I am Kabir. Before crossing the road, I always stop, look left, look right, and look left again. I use the zebra crossing and never run across. Stay safe on the road!',
+            },
+            {
+              title: 'My favourite book',
+              text: 'Hello! I am Sara, and I love reading. My favourite book is ___ because ___. Reading takes me to new places without leaving my room. What is your favourite book?',
+            },
+            {
+              title: 'Say no to plastic',
+              text: 'Hi friends! I am Aman. Plastic bags take hundreds of years to break down. I carry a cloth bag when I go shopping with my family. Will you do the same?',
+            },
+            {
+              title: "Teacher's welcome (for teachers)",
+              text: 'Good morning, class! I am ___, your ___ teacher. This year we will learn, explore and create amazing things together. Remember, there are no silly questions. Let’s have a great year!',
+            },
+            {
+              title: 'Introduce yourself',
+              text: 'Hello! My name is ___ and I study in Class ___ at Aditya Birla. My favourite subject is ___. In my free time I love to ___. When I grow up, I want to be a ___!',
             },
           ],
           ctaLabel: 'Animate Your Character on Adobe Express',
-          ctaUrl: ADOBE_EXPRESS_WEB_URL,
+          ctaUrl: ADOBE_EXPRESS_ANIMATE_URL,
           demo: {
             type: 'video',
-            badge: 'Demo Video',
+            badge: 'Demo Guide: Animate a Character',
             videoUrl: '',
-            poster: 'assets/tenants/sample/demo-animate-poster.svg',
-            alt: 'Animated student character demo preview',
-            promptLabel: 'Script used for this demo: ',
-            promptText: '“Hello friends! Welcome to our Aditya Birla creative showcase. Using Adobe Express, we can turn our ideas into posters, comics, and talking animations in just minutes. Let us create together!”',
+            poster: 'assets/tenants/sample/demo-animate-character.jpg',
+            alt: 'How to Animate a Character on Adobe Express — pick a character, record your voice, and share in under 30 seconds',
+            promptLabel: 'Sample script (“Save water”): ',
+            promptText: '“Hello friends! I am Riya. Did you know that a running tap wastes many litres of water every minute? Always close the tap while brushing your teeth, and fix leaking taps at home. Every drop counts!”',
           },
           linkLabel: 'Paste Your Activity 3: Animated Character Adobe Express Link',
           linkPlaceholder: 'https://new.express.adobe.com/...',
@@ -284,10 +337,10 @@ export default {
       getCertificateLabel: 'Get Certificate',
       certificate: {
         brandTitle: 'Aditya Birla X Adobe Express for Education',
-        programSubtitle: 'DCAIS — Digital Creativity & AI Skills Programme',
-        title: 'Certificate of Completion',
-        modalTitle: 'Your DCAIS Completion Certificate',
-        statement: 'has successfully completed all three Adobe Express for Education creative activities (Make a Comic Strip, Generate an Image, and Animate a Character) under the Aditya Birla X Adobe Express for Education initiative.',
+        programSubtitle: 'Student Activities — Digital Creativity with Adobe Express',
+        title: 'Certificate of Participation',
+        modalTitle: 'Your Participation Certificate',
+        statement: 'has actively participated in and completed all three Adobe Express for Education creative activities (Make a Comic Strip, Generate an Image, and Animate a Character) under the Aditya Birla X Adobe Express for Education initiative.',
       },
       aimCapsule: {
         enabled: true,

@@ -1,24 +1,31 @@
 /**
- * Adobe Express Link Validator & Completion Certificate Generator.
+ * Adobe Express Link Validator & Participation Certificate Generator.
  *
- * Link validation strictly enforces the three official Adobe Express domains:
- *   - new.express.adobe.com
- *   - express.adobe.com
- *   - go.adobe.com
+ * Link validation strictly enforces the three official Adobe Express prefixes:
+ *   - https://go.adobe.com/
+ *   - https://new.express.adobe.com/
+ *   - https://express.adobe.com/
  *
- * Certificate rendering is intentionally isolated in `generateCompletionCertificate`
- * so a custom background image / official certificate layout can be dropped in cleanly.
+ * Certificate rendering is isolated in `generateCompletionCertificate`
+ * so a custom background image / official certificate template can be dropped in cleanly.
  */
 
 export const ALLOWED_ADOBE_EXPRESS_HOSTS = [
+  'go.adobe.com',
   'new.express.adobe.com',
   'express.adobe.com',
-  'go.adobe.com',
+];
+
+export const ALLOWED_ADOBE_EXPRESS_PREFIXES = [
+  'https://go.adobe.com/',
+  'https://new.express.adobe.com/',
+  'https://express.adobe.com/',
 ];
 
 /**
- * Validate that a submitted activity URL belongs to one of the three allowed
- * Adobe Express host prefixes (`new.express.adobe.com`, `express.adobe.com`, `go.adobe.com`).
+ * Validate that a submitted activity URL starts with one of the three allowed
+ * Adobe Express link prefixes (`https://go.adobe.com/`, `https://new.express.adobe.com/`,
+ * or `https://express.adobe.com/`).
  */
 export function validateAdobeExpressLink(raw) {
   const value = String(raw || '').trim();
@@ -31,12 +38,12 @@ export function validateAdobeExpressLink(raw) {
 
   let candidate = value;
   if (!/^https?:\/\//i.test(candidate)) {
-    if (/^(new\.express\.adobe\.com|express\.adobe\.com|go\.adobe\.com)(\/|\?|#|$)/i.test(candidate)) {
+    if (/^(go\.adobe\.com|new\.express\.adobe\.com|express\.adobe\.com)(\/|\?|#|$)/i.test(candidate)) {
       candidate = `https://${candidate}`;
     } else {
       return {
         valid: false,
-        error: 'Link must start with new.express.adobe.com, express.adobe.com, or go.adobe.com.',
+        error: 'Link must start with https://go.adobe.com/, https://new.express.adobe.com/, or https://express.adobe.com/.',
       };
     }
   }
@@ -47,14 +54,14 @@ export function validateAdobeExpressLink(raw) {
   } catch {
     return {
       valid: false,
-      error: 'Please enter a valid URL from new.express.adobe.com, express.adobe.com, or go.adobe.com.',
+      error: 'Please enter a valid link starting with https://go.adobe.com/, https://new.express.adobe.com/, or https://express.adobe.com/.',
     };
   }
 
-  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+  if (parsed.protocol !== 'https:') {
     return {
       valid: false,
-      error: 'Link must use https://.',
+      error: 'Link must start with https:// (https://go.adobe.com/, https://new.express.adobe.com/, or https://express.adobe.com/).',
     };
   }
 
@@ -62,7 +69,7 @@ export function validateAdobeExpressLink(raw) {
   if (!ALLOWED_ADOBE_EXPRESS_HOSTS.includes(host)) {
     return {
       valid: false,
-      error: 'Only links from new.express.adobe.com, express.adobe.com, or go.adobe.com are accepted.',
+      error: 'Only links starting with https://go.adobe.com/, https://new.express.adobe.com/, or https://express.adobe.com/ are accepted.',
     };
   }
 
@@ -86,7 +93,7 @@ function buildCertificateId(studentName) {
     .replace(/[^A-Z]/g, '')
     .slice(0, 3) || 'AB';
   const ts = Date.now().toString(36).toUpperCase().slice(-5);
-  return `AB-DCAIS-${initials}-${ts}`;
+  return `AB-PART-${initials}-${ts}`;
 }
 
 function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -119,7 +126,7 @@ function sanitizeFilenamePart(str) {
 }
 
 /**
- * Render an A4-landscape (1600x1130) Completion Certificate PNG on an offscreen canvas.
+ * Render an A4-landscape (1600x1130) Participation Certificate PNG on an offscreen canvas.
  * Returns `{ dataUrl, filename, certificateId, issueDate }`.
  */
 export async function generateCompletionCertificate({
@@ -128,9 +135,9 @@ export async function generateCompletionCertificate({
   grade = '',
   section = '',
   brandTitle = 'Aditya Birla X Adobe Express for Education',
-  programSubtitle = 'DCAIS — Digital Creativity & AI Skills Programme',
-  certificateTitle = 'Certificate of Completion',
-  completionStatement = 'has successfully completed all three Adobe Express for Education creative activities (Comic Strip, Generative Image, and Animated Character) and demonstrated digital creativity and AI skills.',
+  programSubtitle = 'Student Activities — Digital Creativity with Adobe Express',
+  certificateTitle = 'Certificate of Participation',
+  completionStatement = 'has successfully participated in and completed all three Adobe Express for Education creative activities (Make a Comic Strip, Generate an Image, and Animate a Character) under the Aditya Birla X Adobe Express for Education initiative.',
 } = {}) {
   if (document.fonts?.ready) {
     await document.fonts.ready.catch(() => {});
@@ -266,11 +273,11 @@ export async function generateCompletionCertificate({
   ctx.stroke();
 
   ctx.fillStyle = '#991010';
-  ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('DCAIS', sealX, sealY - 12);
+  ctx.font = '800 14px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('ADITYA BIRLA', sealX, sealY - 14);
   ctx.fillStyle = '#231F20';
-  ctx.font = '800 15px "Inter", sans-serif';
-  ctx.fillText('CERTIFIED', sealX, sealY + 12);
+  ctx.font = '800 13px "Inter", sans-serif';
+  ctx.fillText('PARTICIPATION', sealX, sealY + 10);
   ctx.fillStyle = '#991010';
   ctx.font = '700 14px "Inter", sans-serif';
   ctx.fillText('★ ★ ★', sealX, sealY + 32);
@@ -299,7 +306,7 @@ export async function generateCompletionCertificate({
 
   ctx.fillStyle = '#5C534E';
   ctx.font = '600 17px "Inter", sans-serif';
-  ctx.fillText('DATE OF COMPLETION', 330, 946);
+  ctx.fillText('DATE OF ISSUE', 330, 946);
   ctx.fillText('CERTIFICATE ID', width - 330, 946);
 
   // 12. Footer Note
@@ -308,7 +315,7 @@ export async function generateCompletionCertificate({
   ctx.fillText('Issued under Aditya Birla X Adobe Express for Education', width / 2, 1028);
 
   const dataUrl = canvas.toDataURL('image/png');
-  const filename = `Aditya-Birla-DCAIS-Certificate-${sanitizeFilenamePart(cleanName)}.png`;
+  const filename = `Aditya-Birla-Participation-Certificate-${sanitizeFilenamePart(cleanName)}.png`;
 
   return { dataUrl, filename, certificateId, issueDate };
 }
@@ -317,14 +324,14 @@ export async function generateCompletionCertificate({
 export function downloadCertificateDataUrl(dataUrl, filename) {
   const link = document.createElement('a');
   link.href = dataUrl;
-  link.download = filename || 'DCAIS-Certificate.png';
+  link.download = filename || 'Participation-Certificate.png';
   document.body.append(link);
   link.click();
   link.remove();
 }
 
 /** Open a clean print window for saving as PDF or printing. */
-export function printCertificateDataUrl(dataUrl, title = 'Completion Certificate') {
+export function printCertificateDataUrl(dataUrl, title = 'Participation Certificate') {
   const win = window.open('', '_blank', 'noopener');
   if (!win) return false;
   win.document.write(`<!DOCTYPE html>
@@ -339,7 +346,7 @@ export function printCertificateDataUrl(dataUrl, title = 'Completion Certificate
   </style>
 </head>
 <body>
-  <img src="${dataUrl}" alt="Completion Certificate" onload="setTimeout(function(){ window.print(); }, 200)" />
+  <img src="${dataUrl}" alt="Participation Certificate" onload="setTimeout(function(){ window.print(); }, 200)" />
 </body>
 </html>`);
   win.document.close();
