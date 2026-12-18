@@ -2,6 +2,7 @@ import { h } from '../utils/dom.js';
 import { getEnabledNavItems } from '../config-loader.js';
 import { HeroBanner } from '../components/HeroBanner.js';
 import renderEducatorLogin from './educatorLogin.js';
+import renderEducatorCpdCertificate from './educatorCpdCertificate.js';
 import renderEducatorCpd from './educatorCpd.js';
 import renderAppDownload from './appDownload.js';
 
@@ -89,6 +90,11 @@ export default function renderEducatorHome({ config }) {
   let mountedCount = 0;
   if (itemByKey.has('login')) {
     mountView(renderEducatorLogin({ config, standalone: false }));
+    mountedCount++;
+  }
+  if (itemByKey.has('cpdCertificate')) {
+    if (mountedCount > 0) sections.push(h('div', { class: 'stream-divider', 'aria-hidden': 'true' }));
+    mountView(renderEducatorCpdCertificate({ config, standalone: false }));
     mountedCount++;
   }
   if (itemByKey.has('cpd')) {

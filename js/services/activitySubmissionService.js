@@ -9,29 +9,10 @@
  * POST requests cleanly without a CORS preflight OPTIONS failure.
  */
 
-const submittedSignatures = new Set();
-
-function makeSignature(payload) {
-  return [
-    payload.studentName,
-    payload.schoolName,
-    payload.grade,
-    payload.section,
-    payload.activity1Link,
-    payload.activity2Link,
-    payload.activity3Link,
-  ].map((v) => String(v || '').trim().toLowerCase()).join('|');
-}
-
 export async function submitActivityResponse(endpoint, payload) {
   const url = String(endpoint || '').trim();
   if (!url) {
     return { status: 'skipped', reason: 'no_endpoint' };
-  }
-
-  const sig = makeSignature(payload);
-  if (submittedSignatures.has(sig)) {
-    return { status: 'duplicate_skipped' };
   }
 
   const body = JSON.stringify({
@@ -64,7 +45,6 @@ export async function submitActivityResponse(endpoint, payload) {
       if (json && json.ok === false) {
         return { status: 'error', error: json.error || 'Sheet rejected submission.' };
       }
-      submittedSignatures.add(sig);
       return { status: 'saved', data: json };
     }
   } catch {
@@ -79,7 +59,6 @@ export async function submitActivityResponse(endpoint, payload) {
       body,
       keepalive: true,
     });
-    submittedSignatures.add(sig);
     return { status: 'saved_opaque' };
   } catch (err) {
     return { status: 'error', error: err?.message || 'Network error while saving response.' };

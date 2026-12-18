@@ -12,6 +12,7 @@ const ADITYA_BIRLA_CGEN_SIGNUP_URL = '';
 // Replace with the official Aditya Birla Educator Sign Up Document link when ready.
 const ADITYA_BIRLA_SIGNUP_DOC_URL = '';
 const ADITYA_BIRLA_CPD_PORTAL_URL = 'https://aeskills.github.io/CPD/';
+const ADITYA_BIRLA_CPD_CERT_PORTAL_URL = 'https://aeskills.github.io/CPD-Certificate/';
 const ADITYA_BIRLA_AIM_PORTAL_URL = 'https://aeskills.github.io/AIM/';
 // Paste your deployed Google Apps Script Web App (/exec) URL from apps-script/student-activities-sheet.gs here:
 const ADITYA_BIRLA_SUBMISSION_SHEET_URL = 'https://script.google.com/macros/s/AKfycbydUI5SHyjc64vbAQ6T2UZ8gx6drmIBG7zgefQ3UaY43w9J4iFqCqCTSU30EkoogNalaA/exec';
@@ -63,6 +64,7 @@ export default {
       groupLabel: 'For Educators',
       items: {
         login: { enabled: true, label: 'How to Sign Up', short: 'Sign Up', icon: 'log-in' },
+        cpdCertificate: { enabled: true, label: 'CPD Quick Certificate Guide', short: 'Certificate', icon: 'award' },
         cpd: { enabled: true, label: 'Teacher Training / CPD', short: 'Training', icon: 'presentation' },
         app: { enabled: true, label: 'Download the App', short: 'Get App', icon: 'smartphone' },
       },
@@ -400,6 +402,26 @@ export default {
       stepsHeading: '',
       stepsSub: '',
       helpNote: '',
+    },
+    cpdCertificate: {
+      badge: '⚡ Automated Quick Guide',
+      title: 'CPD Quick Certificate Guide',
+      description: 'An automated quick-access guide for Aditya Birla educators — watch the tutorial, remix the template, submit your Adobe Express link, and avail your official CPD certificate within a minute.',
+      card: {
+        title: 'Avail Your Official CPD Certificate Within a Minute',
+        description: 'This automated quick-access portal brings the entire CPD series together in one place — guided tutorial videos, remixable Adobe Express templates, and instant link verification. Complete your activity, paste your shareable link, and generate & download your verified CPD certificate in under a minute.',
+        thumbnail: 'assets/tenants/sample/cpd-certificate-thumb.svg',
+        thumbnailAlt: 'CPD Quick Certificate Portal preview — automated quick guide for teachers to earn a CPD certificate within a minute',
+        link: ADITYA_BIRLA_CPD_CERT_PORTAL_URL,
+        buttonLabel: 'Open CPD Quick Certificate Guide',
+        badge: '⚡ Avail in Under 1 Minute',
+        tags: [
+          '⚡ Automated Quick Guide',
+          '⏱️ Certificate in 1 Minute',
+          '🎨 Tutorials & Remixable Templates',
+          '📜 Instant Download',
+        ],
+      },
     },
     cpd: {
       badge: 'Professional Development',

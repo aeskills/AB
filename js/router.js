@@ -16,6 +16,7 @@ const SECTION_MAP = {
   '/student/activities': { page: '/student', anchor: 'student-activities' },
   '/student/app': { page: '/student', anchor: 'download-app' },
   '/educator/login': { page: '/educator', anchor: 'teacher-login' },
+  '/educator/cpd-certificate': { page: '/educator', anchor: 'teacher-cpd-certificate' },
   '/educator/cpd': { page: '/educator', anchor: 'teacher-cpd' },
   '/educator/app': { page: '/educator', anchor: 'download-app' },
 };

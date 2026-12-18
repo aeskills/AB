@@ -59,6 +59,7 @@ async function initApp() {
     .addRoute('/student/app', () => import('./views/appDownload.js'))
     .addRoute('/educator', () => import('./views/educatorHome.js'))
     .addRoute('/educator/login', () => import('./views/educatorLogin.js'))
+    .addRoute('/educator/cpd-certificate', () => import('./views/educatorCpdCertificate.js'))
     .addRoute('/educator/cpd', () => import('./views/educatorCpd.js'))
     .addRoute('/educator/app', () => import('./views/appDownload.js'))
     .addRoute('*', () => import('./views/notFound.js'));

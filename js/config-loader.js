@@ -66,6 +66,7 @@ const SECTION_ITEM_ROUTES = {
   ],
   educator: [
     { key: 'login', route: '/educator/login', defaultIcon: 'log-in' },
+    { key: 'cpdCertificate', route: '/educator/cpd-certificate', defaultIcon: 'award' },
     { key: 'cpd', route: '/educator/cpd', defaultIcon: 'presentation' },
     { key: 'app', route: '/educator/app', defaultIcon: 'smartphone' },
   ],
@@ -78,6 +79,7 @@ export const KNOWN_ROUTES = new Set([
   '/student/app',
   '/educator',
   '/educator/login',
+  '/educator/cpd-certificate',
   '/educator/cpd',
   '/educator/app',
 ]);
@@ -384,6 +386,7 @@ export function getPageTitle(config = getConfig(), path = '/') {
     '/student/app': secStudent?.items?.app?.label || 'Download the App',
     '/educator': `${secEducator?.label || 'Educator'} Home`,
     '/educator/login': secEducator?.items?.login?.label || config.educator?.login?.title || 'Teacher Login',
+    '/educator/cpd-certificate': secEducator?.items?.cpdCertificate?.label || config.educator?.cpdCertificate?.title || 'CPD Quick Certificate Guide',
     '/educator/cpd': secEducator?.items?.cpd?.label || config.educator?.cpd?.title || 'Teacher Training / CPD',
     '/educator/app': secEducator?.items?.app?.label || 'Download the App',
     '*': config.notFound?.title || 'Page Not Found',

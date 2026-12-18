@@ -34,6 +34,14 @@ function saveState(storageKey, data) {
   }
 }
 
+function clearSavedState(storageKey) {
+  try {
+    localStorage.removeItem(storageKey);
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+}
+
 function openImageLightbox(src, title, caption = '') {
   openModal({
     title: title || 'Demo Creation',
@@ -412,9 +420,17 @@ function renderActivityProgram({ config, standalone }) {
 
     submitBtn.addEventListener('click', () => validateAndSubmit());
 
+    function reset() {
+      linkInput.value = '';
+      delete state.links[act.id];
+      delete state.submitted[act.id];
+      paintSubmissionStatus('idle');
+    }
+
     activityControllers.set(act.id, {
       input: linkInput,
       validateAndSubmit,
+      reset,
     });
 
     /* Prompts list with Copy button */
@@ -507,6 +523,30 @@ function renderActivityProgram({ config, standalone }) {
 
   updateProgressUi();
 
+  function resetForm() {
+    state.studentName = '';
+    state.schoolName = '';
+    state.grade = '';
+    state.section = '';
+    state.consent = true;
+    state.links = {};
+    state.submitted = {};
+
+    nameInput.value = '';
+    schoolInput.value = '';
+    gradeSelect.value = '';
+    sectionInput.value = '';
+    consentCheck.checked = true;
+    clearDetailsError();
+
+    for (const ctrl of activityControllers.values()) {
+      ctrl.reset();
+    }
+
+    clearSavedState(storageKey);
+    updateProgressUi();
+  }
+
   /* ---------- 4. Get Certificate Click Handler ---------- */
   getCertBtn.addEventListener('click', async () => {
     // 1. Validate mandatory Student Details (Section is optional)
@@ -563,12 +603,15 @@ function renderActivityProgram({ config, standalone }) {
       const certCfg = prog.certificate || {};
       const cleanStudentName = state.studentName.trim();
       const cleanSchoolName = state.schoolName.trim();
+      const cleanGrade = state.grade;
       const cleanSection = state.section.trim();
+      const cleanConsent = state.consent;
+      const submittedLinks = activities.map((act) => state.submitted[act.id] || '');
 
       const cert = await generateCompletionCertificate({
         studentName: cleanStudentName,
         schoolName: cleanSchoolName,
-        grade: state.grade,
+        grade: cleanGrade,
         section: cleanSection,
         brandTitle: certCfg.brandTitle || config.brand?.appName || 'Aditya Birla X Adobe Express for Education',
         programSubtitle: certCfg.programSubtitle || 'Student Activities — Digital Creativity with Adobe Express',
@@ -580,16 +623,19 @@ function renderActivityProgram({ config, standalone }) {
       await submitActivityResponse(prog.submissionEndpoint, {
         studentName: cleanStudentName,
         schoolName: cleanSchoolName,
-        grade: state.grade,
+        grade: cleanGrade,
         section: cleanSection,
-        activity1Link: state.submitted[activities[0]?.id] || '',
-        activity2Link: state.submitted[activities[1]?.id] || '',
-        activity3Link: state.submitted[activities[2]?.id] || '',
-        consent: state.consent,
+        activity1Link: submittedLinks[0] || '',
+        activity2Link: submittedLinks[1] || '',
+        activity3Link: submittedLinks[2] || '',
+        consent: cleanConsent,
         certificateId: cert.certificateId,
       });
 
-      trackEvent('certificate_generated', { section: 'student', grade: state.grade });
+      trackEvent('certificate_generated', { section: 'student', grade: cleanGrade });
+
+      // Automatically reset the form so the previous student's details and links are cleared
+      resetForm();
 
       openModal({
         title: certCfg.modalTitle || 'Your Participation Certificate',
@@ -605,7 +651,7 @@ function renderActivityProgram({ config, standalone }) {
             })),
           h('p', { class: 'cert-meta-note' },
             `Issued to `, h('strong', null, cleanStudentName),
-            ` (${cleanSchoolName} • ${state.grade}${cleanSection ? ` - ${cleanSection}` : ''}) • ID: `,
+            ` (${cleanSchoolName} • ${cleanGrade}${cleanSection ? ` - ${cleanSection}` : ''}) • ID: `,
             h('code', null, cert.certificateId)),
           h('div', { class: 'modal-actions-row' },
             h('button', {

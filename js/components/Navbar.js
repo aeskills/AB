@@ -14,6 +14,7 @@ const ITEM_SECTION_ID = {
   },
   educator: {
     login: 'teacher-login',
+    cpdCertificate: 'teacher-cpd-certificate',
     cpd: 'teacher-cpd',
     app: 'download-app',
   },
